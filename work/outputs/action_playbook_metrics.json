@@ -1,0 +1,57 @@
+{
+  "model_type": "RandomForestRegressor",
+  "model_settings": {
+    "n_estimators": 100,
+    "max_depth": 10,
+    "random_state": 42
+  },
+  "feature_columns": [
+    "gsc_impressions",
+    "gsc_clicks",
+    "gsc_avg_position",
+    "ga4_pageviews",
+    "ga4_sessions",
+    "search_volume",
+    "content_age_days"
+  ],
+  "decision_date": "2026-03-31",
+  "outcome_window": "2026-04-01 to 2026-04-07",
+  "development_rows": 2051,
+  "development_clients": 15,
+  "queue_score_note": "Predictions are in-sample estimates generated after fitting on the complete development frame. They are used for ranking only, not individual error estimates.",
+  "week6_grouped_reference": {
+    "r2": 0.5199,
+    "mae_clicks": 2.4661,
+    "client_overlap": 0,
+    "source_notebook": "w06_validation_audit.ipynb"
+  },
+  "rule": {
+    "visibility_cutoff_quantile": 0.75,
+    "stale_age_days": 180,
+    "aging_age_days": 90,
+    "reason_codes": [
+      "HIGH_VISIBILITY_AGING",
+      "HIGH_VISIBILITY_YOUNG",
+      "LOW_VISIBILITY_AGING",
+      "LOW_VISIBILITY_YOUNG"
+    ]
+  },
+  "queue": {
+    "rows": 2051,
+    "actions": {
+      "REFRESH_REVIEW": 0,
+      "OPTIMIZE": 16,
+      "MONITOR": 2035
+    },
+    "human_review_rows": 50,
+    "median_priority_score": 3.97306814544234
+  },
+  "monitoring": {
+    "mae_trigger": "rolling holdout MAE > 20% above 2.4661 clicks",
+    "r2_trigger": "rolling holdout R\u00b2 materially below 0.5199 reference",
+    "availability_trigger": ">10 percentage-point change",
+    "drift_trigger": "PSI > 0.20 or agreed KS threshold",
+    "sealed_validation": "June 2026 time-aware holdout remains pending"
+  },
+  "interpretation": "Directional decision-support only; no causal refresh claim and no automation."
+}
