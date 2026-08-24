@@ -81,12 +81,16 @@ The resulting action playbook contains 2,051 eligible rows: 2,035 `MONITOR` and 
 
 The labels are workflow suggestions and do not replace editorial, legal, accessibility, or brand review.
 
-## 7. Reproducibility
+## 7. Artifacts
+
+This paper embeds the action-playbook distribution, priority-score distribution, model-versus-baseline metrics table, and supporting aggregate results. The notebooks and metrics receipt are available in the repository. Row-level queue outputs are regenerated locally and are not published.
+
+## 8. Reproducibility
 
 The complete work is in the public [repository](https://github.com/azizmessaoud/flyrank). The analysis sequence is [ML-02 question](notebooks/w01_research_question.ipynb), [ML-03 framing](notebooks/w02_ml_task_framing.ipynb), [ML-04 data contract](notebooks/w03_data_contract.ipynb), [ML-05 leakage check](notebooks/w03_feature_leakage_check.ipynb), [ML-06 signal audit](notebooks/w04_signal_audit.ipynb), [ML-07 baseline](notebooks/w04_baseline_score.ipynb), [ML-08 model](notebooks/w05_model.ipynb), [ML-09 validation](notebooks/w06_validation_audit.ipynb), and [ML-10 playbook](notebooks/w07_action_playbook.ipynb). The paper companion is [capstone.ipynb](notebooks/capstone.ipynb).
 
 Aggregate artifacts are [action mix](figures/action_distribution.png), [priority-score distribution](figures/priority_score_distribution.png), and the [metrics receipt](outputs/action_playbook_metrics.json). Row-level queue output is regenerated locally and ignored by Git. The warehouse notebooks require approved gated access and an `HF_TOKEN` supplied through the environment or notebook secret; no token is stored here. Randomized model steps use seed 42. The reference sample pipeline can be rerun with `pip install -r requirements.txt` followed by `python scripts/run_all.py`.
 
-## 8. Acknowledgments & data credit
+## 9. Acknowledgments & data credit
 
 Built on the [FlyRank ML Internship dataset](https://flyrank.ai). I acknowledge FlyRank for providing a pseudonymized warehouse release for anonymized research and education use. Raw data is not redistributed, and this paper contains no client-identifying information.
