@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public, reproducible study of ranking webpages for human content review using same-day search and analytics signals.">
+  <title>Ranking Webpages for Human Review | Aziz Messaoud</title>
+  <style>
+    :root { --ink:#17211b; --muted:#536158; --paper:#f7f8f4; --card:#fff; --line:#dbe3dc; --accent:#176b56; --accent-soft:#dcefe7; --orange:#b85c19; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:var(--accent); font-weight:650; }
+    a:focus-visible { outline:3px solid #e6a23c; outline-offset:3px; }
+    .wrap { width:min(1080px, calc(100% - 32px)); margin:auto; }
+    header { background:linear-gradient(135deg,#102c24 0%,#176b56 70%,#2b896f 100%); color:#fff; padding:72px 0 58px; }
+    .eyebrow { color:#b9ebd9; text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; font-weight:800; }
+    h1,h2,h3 { line-height:1.15; letter-spacing:-.02em; }
+    h1 { font-size:clamp(2.4rem,7vw,5rem); max-width:850px; margin:16px 0 22px; }
+    h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 0 20px; }
+    h3 { font-size:1.15rem; margin:28px 0 8px; }
+    header p { max-width:790px; font-size:1.12rem; color:#e8f7f0; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:28px; color:#d7eee5; font-size:.94rem; }
+    main { padding:46px 0 80px; }
+    section { padding:42px 0; border-bottom:1px solid var(--line); }
+    section:first-child { padding-top:0; }
+    .kicker { color:var(--orange); font-weight:800; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; }
+    .abstract { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--accent); padding:26px 30px; border-radius:12px; box-shadow:0 8px 24px #183f2c0d; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:24px 0; }
+    .stat { background:var(--accent-soft); border-radius:12px; padding:20px; }
+    .stat strong { display:block; font-size:2rem; line-height:1.1; color:var(--accent); }
+    .stat span { color:var(--muted); font-size:.9rem; }
+    .chart-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+    figure { margin:22px 0; background:var(--card); border:1px solid var(--line); padding:14px; border-radius:12px; }
+    figure img { display:block; width:100%; height:auto; }
+    figcaption { color:var(--muted); padding:12px 6px 3px; font-size:.93rem; }
+    table { width:100%; border-collapse:collapse; margin:18px 0; background:var(--card); font-variant-numeric:tabular-nums; }
+    th,td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); }
+    th { background:#e9f0eb; font-size:.88rem; }
+    tr:last-child td { border-bottom:0; }
+    code { background:#e8eee9; border-radius:4px; padding:.12em .35em; font-size:.92em; }
+    pre { overflow:auto; background:#17211b; color:#e6f3ed; padding:18px; border-radius:9px; }
+    .callout { border-left:4px solid var(--orange); background:#fff8ef; padding:15px 20px; margin:20px 0; }
+    li { margin:8px 0; }
+    .links { display:grid; grid-template-columns:repeat(3,1fr); gap:10px 24px; }
+    footer { background:#17211b; color:#dce9e1; padding:36px 0 54px; }
+    footer a { color:#a9e6d1; }
+    @media (max-width:720px) { .grid,.chart-grid,.links { grid-template-columns:1fr; } header { padding:48px 0 38px; } main { padding-top:30px; } .abstract { padding:20px; } th,td { padding:9px 8px; font-size:.9rem; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Applied search intelligence · ML-11 research paper</div>
+    <h1>Ranking Webpages for Human Review</h1>
+    <p>Can same-day performance signals create a more useful editorial queue for the following week?</p>
+    <div class="meta"><span>Aziz Messaoud</span><span>Content Performance Prediction</span><span>Decision date: March 31, 2026</span><span>Outcome: April 1–7, 2026</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="abstract">
+    <div class="kicker">Abstract</div>
+    <h2>A measured queue, not an automated content system</h2>
+    <div class="abstract"><p>This project asks whether webpage content can be ranked more usefully for editorial review using signals available at the end of a single decision day. The analysis uses the pseudonymized FlyRank internship warehouse, with March 31, 2026 observations as features and the following seven days of Google Search Console clicks as the outcome. I compare a transparent stale-plus-visible baseline with a Random Forest regressor and evaluate both on a grouped holdout in which entire clients are kept out of training. On 1,583 held-out rows from 8 unseen clients, the Random Forest achieved an observed R² of 0.50, MAE of 2.51 clicks, and Precision@50 of 0.94 versus 0.76 for the baseline in the completed model-comparison run. The result is directional decision-support evidence for prioritizing human review, not a causal estimate of refresh impact, a promise of traffic growth, or an autonomous content system.</p></div>
+    <div class="grid"><div class="stat"><strong>0.50</strong><span>observed grouped-holdout R²</span></div><div class="stat"><strong>0.94</strong><span>Random Forest Precision@50</span></div><div class="stat"><strong>2,051</strong><span>eligible action-playbook rows</span></div></div>
+  </section>
+
+  <section id="introduction"><div class="kicker">01 · Introduction</div><h2>The decision: where should human attention start?</h2><p>An editorial team can have more anonymized content records to investigate than it can review at once. The practical decision is therefore <strong>which pages should a human review first</strong>, not whether a page is universally good or bad. The output is a ranked queue with reason codes and action labels; the cost of a wrong call is wasted editorial time or a missed investigation.</p><p>This paper asks whether same-day performance and content metadata can rank pages for a more useful next-seven-day review queue than a transparent age-plus-visibility rule. The model is a prioritization signal. It does not attempt to reverse-engineer Google or claim that editing a page causes traffic growth.</p></section>
+
+  <section id="data"><div class="kicker">02 · Data</div><h2>A narrow, auditable time boundary</h2><p>The analysis uses release <code>v20260703</code> of the gated <a href="https://huggingface.co/datasets/FlyRank/internship-warehouse">FlyRank ML Internship warehouse</a>, a pseudonymized warehouse-shaped dataset of approximately 81.8 million rows. The primary daily fact table contains 78,835,655 rows at the client-content-day grain; supporting tables describe content metadata and query-level records.</p><p>The feature boundary is the completed <strong>March 31, 2026</strong> observation. The label is the sum of Google Search Console clicks for the same client-content pair from <strong>April 1–7, 2026</strong>, retained only when all seven future dates have GSC data available. The eligible playbook population contains 2,051 rows and 15 clients; the model-comparison frame contains 13,385 rows and 29 clients. June 2026 remains sealed for later validation.</p><p>The final model uses same-day <code>gsc_impressions</code>, <code>gsc_clicks</code>, <code>gsc_avg_position</code>, <code>ga4_pageviews</code>, <code>ga4_sessions</code>, <code>search_volume</code>, and <code>content_age_days</code>. Rows with unavailable GSC or GA4 measurements, missing content update dates, missing search volume, or incomplete seven-day labels are excluded rather than treated as measured zeros. Pseudonymous IDs and dates are used for joins, grouping, and temporal checks only. Client names, URLs, titles, and private identifiers are excluded from this public artifact.</p></section>
+
+  <section id="methodology"><div class="kicker">03 · Methodology</div><h2>Compare a legible rule with a small learned model</h2><h3>Target and assumptions</h3><p>The target is <code>gsc_clicks_next_7d</code>: observed GSC clicks over April 1–7 for a client-content pair. Features are information available at the end of March 31. This is an observational count prediction used for ranking, not a treatment-effect estimate. The main assumptions are that the snapshot precedes the outcome window, availability flags distinguish missing measurements from zero activity, and client grouping tests transfer to unseen clients.</p><h3>Transparent baseline</h3><p>The baseline combines capped content age and same-day search visibility. It is fixed before the label is used and is evaluated on the same held-out rows.</p><pre>staleness_score  = clipped content_age_days / 365
+visibility_score = clipped GSC impressions / 99th-percentile cap
+priority_score   = 100 × (0.60 × staleness_score + 0.40 × visibility_score)</pre><h3>Learned model and validation</h3><p>The Random Forest uses 150 trees, maximum depth 14, minimum leaf size 3, <code>random_state=42</code>, and training-median imputation. <code>GroupShuffleSplit</code> keeps entire clients in either train or test: 11,802 training rows across 21 clients and 1,583 test rows across 8 unseen clients, with zero client overlap.</p><p>Leakage checks confirm that April appears only in label construction, every feature row is March 31, no label-derived/future/trend/product-flag/AI field enters the model matrix, and no identifier is used as a predictor. A deliberately leaked label feature produced an inflated score and was removed before the honest run.</p></section>
+
+  <section id="results"><div class="kicker">04 · Results</div><h2>The model improves ranking more than count error</h2><p>Both methods were evaluated on the same grouped-client holdout:</p><table><thead><tr><th>Method</th><th>R²</th><th>MAE</th><th>RMSE</th><th>Spearman rank</th></tr></thead><tbody><tr><td>Random Forest</td><td>0.4977</td><td>2.5072</td><td>4.0569</td><td>0.7142</td></tr><tr><td>Week-4 baseline</td><td>0.2621</td><td>2.5129</td><td>4.9168</td><td>0.6711</td></tr></tbody></table><p>At the top of the queue, Precision@50 was <strong>0.94</strong> for the Random Forest versus <strong>0.76</strong> for the baseline, using the training 75th-percentile threshold of 8 clicks. The held-out count outcome mean was 3.42 clicks; this is the base-rate context for the thresholded result. Precision@50 measures concentration of higher observed outcomes near the top, not the percentage of pages that will grow after editing.</p><div class="chart-grid"><figure><img src="assets/action_distribution.png" alt="Bar chart showing 2,035 monitor rows, 16 optimize rows, and zero refresh review rows in the action playbook."><figcaption><strong>Figure 1.</strong> The eligible playbook is intentionally conservative: most rows are monitored, while 16 are marked Optimize for human review.</figcaption></figure><figure><img src="assets/priority_score_distribution.png" alt="Histogram showing the distribution of priority scores, concentrated near low scores with a long right tail."><figcaption><strong>Figure 2.</strong> Priority scores are concentrated at the low end, with a smaller high-priority tail for triage.</figcaption></figure></div><p>The separate validation-audit rerun reports R² 0.5199 and MAE 2.4661 on the same 1,583-row grouped test population. Those figures are retained as an audit receipt and are not silently substituted for the exact model-comparison table above. Permutation importance placed same-day GSC impressions and GSC clicks highest; content age was close to neutral in this run. The largest errors show that a one-day snapshot misses later demand spikes and other unobserved changes.</p></section>
+
+  <section id="limitations"><div class="kicker">05 · Limitations</div><h2>What this work cannot claim</h2><div class="callout"><strong>Honest claim:</strong> On 1,583 held-out rows from 8 unseen clients, the Random Forest showed an observed R² of approximately 0.50 and MAE of 2.51 for the April 1–7 GSC-click outcome using March 31 signals, compared with the transparent baseline on the same holdout.</div><p>This is observational analysis, not a randomized test of whether refreshing content causes more traffic. One decision date and one outcome week do not establish production performance. Predicted clicks are not revenue or guaranteed outcomes. The approach should be validated across additional time periods, including the sealed June period, before broader use.</p></section>
+
+  <section id="recommendations"><div class="kicker">06 · Ranked recommendations</div><h2>A queue for people, not a button for automation</h2><ol><li><strong>Review the top-ranked queue first.</strong> The model concentrated higher observed outcomes near the top in the completed holdout.</li><li><strong>Inspect visible, aging content.</strong> Treat the combination as a reason to investigate, not proof of a refresh win.</li><li><strong>Investigate sparse or low-visibility items cautiously.</strong> Missingness and low impressions can make a score less reliable.</li><li><strong>Read the reason code and confidence note.</strong> The queue should remain understandable to the person making the editorial decision.</li><li><strong>Monitor before expanding use.</strong> Track holdout MAE, R², source availability, drift, and human rejection of recommendations.</li></ol><p>The playbook contains 2,051 eligible rows: 2,035 <code>MONITOR</code> and 16 <code>OPTIMIZE</code>; 50 top-ranked rows are marked for human review. These are workflow suggestions and do not replace editorial, legal, accessibility, or brand review.</p></section>
+
+  <section id="reproducibility"><div class="kicker">08 · Reproducibility</div><h2>Inspect the work or rerun the path</h2><p>The complete work is in the public <a href="https://github.com/azizmessaoud/flyrank">repository</a>. The paper companion is <a href="https://github.com/azizmessaoud/flyrank/blob/main/work/notebooks/capstone.ipynb">capstone.ipynb</a>; the analysis sequence is linked below.</p><div class="links"><a href="https://github.com/azizmessaoud/flyrank/blob/main/work/notebooks/w01_research_question.ipynb">ML-02 question</a><a href="https://github.com/azizmessaoud/flyrank/blob/main/work/notebooks/w02_ml_task_framing.ipynb">ML-03 framing</a><a href="https://github.com/azizmessaoud/flyrank/blob/main/work/notebooks/w03_data_contract.ipynb">ML-04 data contract</a><a href="https://github.com/azizmessaoud/flyrank/blob/main/work/notebooks/w03_feature_leakage_check.ipynb">ML-05 leakage</a><a href="https://github.com/azizmessaoud/flyrank/blob/main/work/notebooks/w04_signal_audit.ipynb">ML-06 signal audit</a><a href="https://github.com/azizmessaoud/flyrank/blob/main/work/notebooks/w04_baseline_score.ipynb">ML-07 baseline</a><a href="https://github.com/azizmessaoud/flyrank/blob/main/work/notebooks/w05_model.ipynb">ML-08 model</a><a href="https://github.com/azizmessaoud/flyrank/blob/main/work/notebooks/w06_validation_audit.ipynb">ML-09 validation</a><a href="https://github.com/azizmessaoud/flyrank/blob/main/work/notebooks/w07_action_playbook.ipynb">ML-10 playbook</a></div><p>Aggregate artifacts: <a href="https://github.com/azizmessaoud/flyrank/blob/main/work/figures/action_distribution.png">action mix</a>, <a href="https://github.com/azizmessaoud/flyrank/blob/main/work/figures/priority_score_distribution.png">priority-score distribution</a>, and <a href="https://github.com/azizmessaoud/flyrank/blob/main/work/outputs/action_playbook_metrics.json">metrics receipt</a>. Row-level queue output is regenerated locally and ignored by Git. The warehouse notebooks require approved gated access and an <code>HF_TOKEN</code> supplied through the environment or notebook secret; no token is stored here. Randomized model steps use seed 42. The reference sample pipeline can be rerun with <code>pip install -r requirements.txt</code> followed by <code>python scripts/run_all.py</code>.</p></section>
+
+  <section id="acknowledgments"><div class="kicker">09 · Acknowledgments</div><h2>Acknowledgments &amp; data credit</h2><p>Built on the <a href="https://flyrank.ai">FlyRank ML Internship dataset</a>. I acknowledge FlyRank for providing a pseudonymized warehouse release for anonymized research and education use. Raw data is not redistributed, and this paper contains no client-identifying information.</p></section>
+</main>
+<footer><div class="wrap"><strong>Aziz Messaoud · Content Performance Prediction</strong><br><span>Measured, directional decision-support evidence — not a causal refresh claim.</span></div></footer>
+</body>
+</html>
