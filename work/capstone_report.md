@@ -2,6 +2,7 @@
 
 - **Author:** Aziz Messaoud
 - **Lane:** Content Performance Prediction
+- **Paper:** ML-11 research paper, built from the ML-10 Content Action Playbook
 - **Repository:** [azizmessaoud/flyrank](https://github.com/azizmessaoud/flyrank)
 - **Decision date:** March 31, 2026
 - **Outcome window:** April 1–7, 2026
@@ -20,7 +21,7 @@ The research question is: **Can same-day performance and content metadata rank p
 
 The analysis uses release `v20260703` of the gated [FlyRank ML Internship warehouse](https://huggingface.co/datasets/FlyRank/internship-warehouse), a pseudonymized warehouse-shaped dataset of approximately 81.8 million rows. The primary daily fact table contains 78,835,655 rows at the client-content-day grain; supporting tables describe content metadata and query-level records.
 
-The feature boundary is the completed **March 31, 2026** observation. The label is the sum of Google Search Console clicks for the same client-content pair from **April 1–7, 2026**, retained only when all seven future dates have GSC data available. The eligible playbook population contains 2,051 rows and 15 clients; the model-comparison frame contains 13,385 rows and 29 clients. June 2026 remains sealed for later validation.
+The feature boundary is the completed **March 31, 2026** observation. The label is the sum of Google Search Console clicks for the same client-content pair from **April 1–7, 2026**, retained only when all seven future dates have GSC data available. These counts refer to different stages: the 13,385-row frame supports model comparison, its 1,583-row grouped holdout supports validation, and the 2,051-row complete-label frame generates the final action queue for 15 clients. June 2026 remains sealed for later validation.
 
 The final model uses same-day `gsc_impressions`, `gsc_clicks`, `gsc_avg_position`, `ga4_pageviews`, `ga4_sessions`, `search_volume`, and `content_age_days`. Rows with unavailable GSC or GA4 measurements, missing content update dates, missing search volume, or incomplete seven-day labels are excluded rather than treated as measured zeros. Pseudonymous IDs and dates are used for joins, grouping, and temporal checks only. Client names, domains, URLs, titles, raw queries, and private identifiers are excluded from this public artifact.
 
@@ -38,7 +39,7 @@ priority_score   = 100 × (0.60 × staleness_score + 0.40 × visibility_score)
 
 It is fixed before the label is used and evaluated on the same held-out rows. For count-scale R², MAE, and RMSE, the baseline score is calibrated with a one-variable linear regression fit on training rows only; ranking metrics use the raw baseline score.
 
-The learned model is a Random Forest regressor with 150 trees, maximum depth 14, minimum leaf size 3, `random_state=42`, and training-median imputation. `GroupShuffleSplit` keeps entire clients in either train or test: 11,802 training rows across 21 clients and 1,583 test rows across 8 unseen clients, with zero client overlap.
+The paper’s held-out comparison uses the Week-5 model configuration: a Random Forest with 150 trees, maximum depth 14, minimum leaf size 3, `random_state=42`, and training-median imputation. The ML-10 action playbook separately uses its fixed 100-tree, depth-10 configuration for in-sample ranking only; that queue configuration is not a new validation score. `GroupShuffleSplit` keeps entire clients in either train or test: 11,802 training rows across 21 clients and 1,583 test rows across 8 unseen clients, with zero client overlap.
 
 Leakage checks confirm that April appears only in label construction, every feature row is March 31, no label-derived/future/trend/product-flag/AI field enters the model matrix, and no identifier is used as a predictor. A deliberately leaked label feature produced an inflated score and was removed before the honest run.
 
@@ -61,7 +62,7 @@ At the top of the queue, Precision@50 was **0.94** for the Random Forest versus 
 
 *Priority scores are concentrated at the low end, with a smaller high-priority tail for triage.*
 
-The separate validation-audit rerun reports R² 0.5199 and MAE 2.4661 on the same 1,583-row grouped test population. Those figures are retained as an audit receipt and are not silently substituted for the exact model-comparison table above. Permutation importance placed same-day GSC impressions and GSC clicks highest; content age was close to neutral in this run. The largest errors show that a one-day snapshot misses later demand spikes and other unobserved changes.
+The model-comparison run reports R² 0.4977 and MAE 2.5072. The separate validation-audit receipt reports R² 0.5199 and MAE 2.4661; these are retained separately because they come from different notebook configurations or reruns, and neither is silently substituted for the other. Permutation importance placed same-day GSC impressions and GSC clicks highest; content age was close to neutral in this run. The largest errors show that a one-day snapshot misses later demand spikes and other unobserved changes.
 
 ## 5. Limitations & honest framing
 
@@ -79,7 +80,7 @@ The resulting action playbook contains 2,051 eligible rows: 2,035 `MONITOR` and 
 4. **Read the reason code and confidence note.** The queue should remain understandable to the person making the editorial decision.
 5. **Monitor before expanding use.** Track holdout MAE, R², source availability, drift, and human rejection of recommendations.
 
-The labels are workflow suggestions and do not replace editorial, legal, accessibility, or brand review.
+No `REFRESH_REVIEW` rows were produced because no stale records survived the final complete-label eligibility filters. The CPC-based click-value proxy is context, not revenue. The labels are workflow suggestions and do not replace editorial, legal, accessibility, or brand review.
 
 ## 7. Artifacts
 
