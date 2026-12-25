@@ -7,7 +7,8 @@ what you may edit, how the pieces connect, and where your own work goes.
 
 | Path | What it is | Your relationship to it |
 |---|---|---|
-| `README.md` | Front door: quickstart + safety summary | Read once |
+| `README.md` | Capstone project overview and results | Read first |
+| `docs/internship-starter-guide.md` | Original starter guide: quickstart + safety summary | Read once |
 | `GUIDE.md` | This file | Read once, revisit when unsure |
 | `SETUP.md` | GitHub + Colab (Week 1) and Hugging Face access (Week 3) — with the silent pitfalls | Follow it at those two moments |
 | `DATA_USE.md` | The data rules you agree to by working here | **Read before touching the data** |
