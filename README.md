@@ -75,4 +75,4 @@ This runs FlyRank's starter exercise, which has a different target and different
 
 ## Credits
 
-Built on FlyRank's internship starter repository and [dataset](https://flyrank.ai). Code is under the [MIT License](LICENSE). Data is covered by [DATA_USE.md](DATA_USE.md).
+Built on FlyRank's internship starter repository and [dataset](https://huggingface.co/datasets/FlyRank/internship-warehouse). Code is under the [MIT License](LICENSE). Data is covered by [DATA_USE.md](DATA_USE.md).

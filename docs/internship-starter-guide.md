@@ -1,5 +1,6 @@
 > This is the original FlyRank internship starter guide, kept for reference. For the project itself, see the [main README](../README.md).
 > Its figures (Precision@50 of about 0.24 to 0.74) come from the bundled sample exercise, not from the capstone.
+> It is not updated. Where it differs, follow [`work/README.md`](../work/README.md) for the assignments and [`DATA_USE.md`](../DATA_USE.md) for the data: the IDs are pseudonymous, not anonymous. Notebook 03 needs access to the gated dataset.
 
 # FlyRank ML Internship — Starter Repo
 
