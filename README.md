@@ -4,7 +4,7 @@
 
 [Read the paper](https://azizmessaoud.github.io/flyrank/paper/) · [Model notebook](work/notebooks/w05_model.ipynb) · [Validation notebook](work/notebooks/w06_validation_audit.ipynb) · [Full report](work/capstone_report.md)
 
-Capstone of my Machine Learning Engineering internship at FlyRank AI (July to September 2026), by [Aziz Messaoud](https://github.com/azizmessaoud).
+Capstone of my Machine Learning Engineering internship at FlyRank AI (summer 2026), by [Aziz Messaoud](https://github.com/azizmessaoud).
 
 ## The problem
 
